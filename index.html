@@ -6,6 +6,10 @@
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
+  * {
+    box-sizing: border-box;
+  }
+
   body {
     margin: 0;
     font-family: sans-serif;
@@ -13,8 +17,9 @@
   }
 
   .conceptflow-container {
-    width: 1400px;
-    max-width: 100%;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
     border: 1px solid #ddd;
     border-radius: 10px;
     overflow: hidden;
@@ -23,6 +28,7 @@
 
   .conceptflow-header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
@@ -44,6 +50,7 @@
 
   .conceptflow-controls {
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
   }
 
@@ -67,8 +74,12 @@
 
   .conceptflow-body {
     display: grid;
-    grid-template-columns: 1fr 280px;
-    min-height: 900px;
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+
+  .conceptflow-diagram-wrap {
+    min-width: 0;
+    overflow: auto;
   }
 
   .conceptflow-details {
@@ -77,6 +88,19 @@
     padding: 12px;
     font-size: 12px;
     overflow: auto;
+    max-height: 900px;
+  }
+
+  @media (max-width: 720px) {
+    .conceptflow-body {
+      grid-template-columns: 1fr;
+    }
+
+    .conceptflow-details {
+      border-left: none;
+      border-top: 1px solid #ddd;
+      max-height: 300px;
+    }
   }
 
   .details-title {
@@ -101,6 +125,8 @@
 
   svg {
     display: block;
+    width: 100%;
+    height: auto;
     background: white;
     cursor: grab;
   }
@@ -231,7 +257,9 @@
   </div>
 
   <div class="conceptflow-body">
-    <svg id="conceptflow-nested-svg" width="1120" height="900"></svg>
+    <div class="conceptflow-diagram-wrap">
+      <svg id="conceptflow-nested-svg" width="1120" height="900" viewBox="0 0 1120 900" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
 
     <div id="conceptflow-details" class="conceptflow-details">
       <div class="details-title">Details</div>
