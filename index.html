@@ -73,8 +73,8 @@
   }
 
   .conceptflow-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 280px;
+    display: flex;
+    flex-direction: column;
   }
 
   .conceptflow-diagram-wrap {
@@ -83,24 +83,13 @@
   }
 
   .conceptflow-details {
-    border-left: 1px solid #ddd;
+    border-left: none;
+    border-top: 1px solid #ddd;
     background: #fafafa;
     padding: 12px;
     font-size: 12px;
     overflow: auto;
-    max-height: 900px;
-  }
-
-  @media (max-width: 720px) {
-    .conceptflow-body {
-      grid-template-columns: 1fr;
-    }
-
-    .conceptflow-details {
-      border-left: none;
-      border-top: 1px solid #ddd;
-      max-height: 300px;
-    }
+    max-height: 300px;
   }
 
   .details-title {
