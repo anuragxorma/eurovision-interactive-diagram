@@ -432,7 +432,7 @@ function showDetails(d) {
 }
 
 function updateHeader() {
-  titleEl.text(currentView === rootData ? "ESC winners: voting cluster support → BPM × key mode" : currentView.name);
+  titleEl.text(currentView === rootData ? "Exploring ESC winners with Nested Line Diagrams" : currentView.name);
   const scales = currentView.scale_names && currentView.scale_names.length
     ? currentView.scale_names.join(", ")
     : "none";
